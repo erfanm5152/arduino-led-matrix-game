@@ -1,6 +1,14 @@
 # Arduino LED Matrix Game
 
-A two-player paddle game that scans an 8×8 LED matrix on an Arduino Uno. Two inputs per player move the paddles while the sketch updates the ball and draws each frame. This was a group submission for the Microprocessors course at Amirkabir University of Technology.
+A two-player paddle game on an Arduino Uno and an 8×8 LED matrix. Each player moves a three-pixel paddle up or down with two buttons. The ball bounces off the top and bottom edges and changes its direction according to which part of a paddle it hits. When it reaches a side without a paddle hit, the sketch resets it near the center. This was a group submission for the Microprocessors course at Amirkabir University of Technology.
+
+## What appears on the matrix
+
+![Three LED matrix frames showing the ball approach the right paddle and bounce left](docs/led-matrix-frames.png)
+
+The diagram uses frame buffers copied from the sketch with both paddles stationary. The colors distinguish the ball, paddles and unlit cells in the diagram. The timer interrupt updates the paddles and ball, then the main loop writes their positions into the matrix buffer and scans the rows.
+
+## Pin map
 
 | Signal | Uno connections |
 | --- | --- |
@@ -9,4 +17,9 @@ A two-player paddle game that scans an 8×8 LED matrix on an Arduino Uno. Two in
 | Player 1 down and up | A4, A5 |
 | Player 2 down and up | D1, D0 |
 
-Open `microLAB4/microLAB4.ino` in Arduino IDE and build for an Arduino Uno with the Keypad library available. To run the Proteus model, export the compiled HEX from Arduino IDE and select that local program file in the Uno properties of `proteus/MP project.pdsprj`.
+## Run in Proteus
+
+1. Open [the sketch](microLAB4/microLAB4.ino) in Arduino IDE. Select **Arduino Uno** and install the **Keypad** library if needed.
+2. Use **Sketch → Export Compiled Binary** to generate the HEX file.
+3. Open [the circuit project](proteus/MP%20project.pdsprj), open the Uno component properties and select the exported HEX as its **Program File**.
+4. Start simulation and use each player's buttons to move their paddle. Watch the display as the ball reaches either side.
