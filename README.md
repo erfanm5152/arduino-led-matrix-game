@@ -22,6 +22,12 @@ flowchart LR
 
 The diagram uses frame buffers copied from the sketch with both paddles stationary. The colors distinguish the ball, paddles and unlit cells in the diagram. The timer interrupt updates the paddles and ball, then the main loop writes their positions into the matrix buffer and scans the rows.
 
+## How one line of the frame lights up
+
+![Row 5 is held low while columns 1, 4, and 8 light the two paddles and the ball](docs/row-scan.png)
+
+In the opening state, the two paddles and the ball share physical row 5. For that row's turn, the sketch holds its row output **LOW** and drives columns 1, 4 and 8 **HIGH** from the frame buffer. Each row slot lasts about 1 ms. Timer1 uses a 256× prescaler and a compare value of 10,000 on the Uno's 16 MHz clock. The interrupt resets the count and advances the game roughly every 160 ms, giving the foreground loop time to display the same game state across multiple scans. The archived scan loop also attempts a ninth iteration, even though the frame buffer has eight rows. That iteration deselects all eight rows and reads past the buffer. The figure shows one of the eight in-bounds row slots.
+
 ## Pin map
 
 | Signal | Uno connections |
