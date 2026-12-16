@@ -2,6 +2,20 @@
 
 A two-player paddle game on an Arduino Uno and an 8×8 LED matrix. Each player moves a three-pixel paddle up or down with two buttons. The ball bounces off the top and bottom edges and changes its direction according to which part of a paddle it hits. When it reaches a side without a paddle hit, the sketch resets it near the center. This was a group submission for the Microprocessors course at Amirkabir University of Technology.
 
+## Problem and solution
+
+Animate two paddles and a ball on a multiplexed matrix while still responding to button presses. The game uses the timer interrupt to read the buttons, constrain each paddle to the display, and advance the ball. The foreground loop rebuilds the 8×8 frame and writes one row at a time through the column pins. This gives the two time scales separate jobs. The timer advances the game, and scanning displays the latest state.
+
+```mermaid
+flowchart LR
+    buttons["Four player buttons"] --> tick["Timer updates paddles and ball"]
+    tick --> positions["Current game positions"]
+    positions --> buffer["Compose the 8×8 frame"]
+    buffer --> scan["Scan rows and columns"]
+```
+
+[Arduino implementation](microLAB4/microLAB4.ino)
+
 ## What appears on the matrix
 
 ![Three LED matrix frames showing the ball approach the right paddle and bounce left](docs/led-matrix-frames.png)
